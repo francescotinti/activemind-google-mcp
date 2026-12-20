@@ -1,0 +1,25 @@
+[package]
+name = "activemind-merchant"
+version = "0.1.0"
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/francescotinti/activemind-google-mcp"
+rust-version = "1.98"
+description = "Google Merchant API v1 REST client (service-account auth)."
+keywords = ["merchant-center", "google", "mcp"]
+categories = ["api-bindings"]
+
+[dependencies]
+activemind-utils = { path = "../activemind-utils", version = "0.1.0" }
+reqwest = { workspace = true }
+serde_json = { workspace = true }
+# Service-account JWT bearer grant (RS256).
+jsonwebtoken = { workspace = true }
+
+[dev-dependencies]
+# Test stubs fail with a bare text: the tests build with the lossy conversion.
+activemind-utils = { path = "../activemind-utils", version = "0.1.0", features = ["text-errors"] }
+tempfile = "3"
+
+[lints]
+workspace = true

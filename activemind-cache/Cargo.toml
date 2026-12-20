@@ -1,0 +1,26 @@
+[package]
+name = "activemind-cache"
+version = "0.1.0"
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/francescotinti/activemind-google-mcp"
+rust-version = "1.98"
+description = "Database adapters (SQLite, PostgreSQL) for the activemind-utils entity cache. Each driver sits behind a Cargo feature, off by default."
+keywords = ["cache", "sqlite", "postgres"]
+categories = ["database", "caching"]
+
+[features]
+default = []
+sqlite = ["dep:rusqlite"]
+postgres = ["dep:postgres"]
+
+[dependencies]
+activemind-utils = { path = "../activemind-utils", version = "0.1.0" }
+rusqlite = { workspace = true, optional = true }
+postgres = { version = "0.19", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

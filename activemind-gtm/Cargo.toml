@@ -1,0 +1,24 @@
+[package]
+name = "activemind-gtm"
+version = "0.1.0"
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/francescotinti/activemind-google-mcp"
+rust-version = "1.98"
+description = "Google Tag Manager REST client (API v2)."
+keywords = ["tag-manager", "gtm", "mcp"]
+categories = ["api-bindings"]
+
+[dependencies]
+activemind-gauth = { path = "../activemind-gauth", version = "0.1.0" }
+activemind-utils = { path = "../activemind-utils", version = "0.1.0" }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+reqwest = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+# Test stubs fail with a bare text: the tests build with the lossy conversion.
+activemind-utils = { path = "../activemind-utils", version = "0.1.0", features = ["text-errors"] }
+
+[lints]
+workspace = true

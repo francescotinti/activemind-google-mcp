@@ -1,0 +1,73 @@
+[workspace]
+resolver = "2"
+members = [
+    "activemind-utils",
+    "activemind-cache",
+    "activemind-gauth",
+    "activemind-gads",
+    "activemind-ga4",
+    "activemind-gsc",
+    "activemind-gtm",
+    "activemind-merchant",
+    "activemind-mcp",
+]
+
+[workspace.package]
+edition = "2021"
+
+[workspace.dependencies]
+reqwest = { version = "0.12", features = ["blocking", "json", "rustls-tls"], default-features = false }
+# preserve_order: JSON objects keep insertion order (the tools' key order is
+# part of their contract). float_roundtrip: correctly rounded float parsing.
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+serde_yaml = "0.9"
+rusqlite = { version = "0.32", features = ["bundled"] }
+chrono = "0.4"
+jsonwebtoken = "9"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+suboptimal_flops = "allow"
+manual_midpoint = "allow"
+float_cmp = "allow"
+doc_markdown = "allow"
+redundant_pub_crate = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+too_long_first_doc_paragraph = "allow"
+unreadable_literal = "allow"
+cast_precision_loss = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+option_if_let_else = "allow"
+needless_pass_by_value = "allow"
+significant_drop_tightening = "allow"
+too_many_lines = "allow"
+format_push_string = "allow"
+items_after_statements = "allow"
+or_fun_call = "allow"
+match_same_arms = "allow"
+useless_let_if_seq = "allow"
+case_sensitive_file_extension_comparisons = "allow"
+default_trait_access = "allow"
+literal_string_with_formatting_args = "allow"
+unnecessary_wraps = "allow"
+manual_let_else = "allow"
+needless_continue = "allow"
+needless_collect = "allow"
+branches_sharing_code = "allow"
+iter_with_drain = "allow"
+format_collect = "allow"
+tuple_array_conversions = "allow"
+trait_duplication_in_bounds = "allow"
+match_wildcard_for_single_variants = "allow"
+ref_option = "allow"
+return_self_not_must_use = "allow"
+ignore_without_reason = "allow"
+similar_names = "allow"
+many_single_char_names = "allow"
+struct_field_names = "allow"

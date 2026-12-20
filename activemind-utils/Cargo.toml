@@ -1,0 +1,26 @@
+[package]
+name = "activemind-utils"
+version = "0.1.0"
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/francescotinti/activemind-google-mcp"
+rust-version = "1.98"
+description = "Shared building blocks for the activemind-* crates: the tool contract (Tool<C>, row caps, export descriptors)."
+keywords = ["mcp", "google", "tools"]
+categories = ["api-bindings"]
+
+[dependencies]
+chrono = { workspace = true }
+rust_decimal = "1"
+serde_json = { workspace = true }
+
+[features]
+# `From<String>`/`From<&str>` for `Error` (code `unclassified`): for a host whose
+# own code still carries errors as text. Off for the activemind-* crates.
+text-errors = []
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

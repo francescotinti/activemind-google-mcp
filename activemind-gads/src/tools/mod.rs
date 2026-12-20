@@ -1,0 +1,101 @@
+//! Google Ads tools: each one is generic over [`crate::AdsContext`].
+
+pub mod accounts;
+pub mod ad_performance_weekly;
+pub mod ad_schedule_read;
+pub mod adgroups;
+pub mod ads;
+pub mod ads_list;
+pub mod ai_max;
+pub mod ai_max_terms;
+pub mod anomaly_detection;
+pub mod api_introspection;
+pub mod asset_groups;
+pub mod asset_performance;
+pub mod asset_sufficiency;
+pub mod assets;
+pub mod auction_insights;
+pub mod audiences;
+pub mod batch_performance;
+pub mod brand_guidelines;
+pub mod budgets;
+pub mod campaigns;
+pub mod change_history;
+pub mod conversion_actions;
+pub mod conversion_lag;
+pub mod disapprovals;
+pub mod entity_resolver;
+pub mod forecast;
+pub mod gaql_query;
+pub mod geo_performance;
+pub mod hourly_performance;
+pub mod keyword_ideas;
+pub mod keywords;
+pub mod landing_pages;
+pub mod network_channels;
+pub mod placements;
+pub mod policy;
+pub mod product_analysis;
+pub mod product_groups;
+pub mod recommendations;
+pub mod search_terms;
+pub mod segment_performance;
+pub mod shared_sets;
+pub mod shopping;
+pub mod sitelink_assets;
+pub mod sitelink_coverage;
+pub mod summary;
+
+use activemind_utils::tool::Tool;
+
+use crate::AdsContext;
+
+/// Every Google Ads tool of this crate, in a stable order.
+pub fn all<C: AdsContext>() -> Vec<Tool<C>> {
+    let mut tools = Vec::new();
+    tools.extend(accounts::tools());
+    tools.extend(summary::tools());
+    tools.extend(campaigns::tools());
+    tools.extend(geo_performance::tools());
+    tools.extend(adgroups::tools());
+    tools.extend(keywords::tools());
+    tools.extend(search_terms::tools());
+    tools.extend(ads::tools());
+    tools.extend(ad_performance_weekly::tools());
+    tools.extend(ads_list::tools());
+    tools.extend(asset_performance::tools());
+    tools.extend(assets::tools());
+    tools.extend(asset_groups::tools());
+    tools.extend(shared_sets::tools());
+    tools.extend(disapprovals::tools());
+    tools.extend(policy::tools());
+    tools.extend(brand_guidelines::tools());
+    tools.extend(budgets::tools());
+    tools.extend(hourly_performance::tools());
+    tools.extend(anomaly_detection::tools());
+    tools.extend(batch_performance::tools());
+    tools.extend(ai_max::tools());
+    tools.extend(ai_max_terms::tools());
+    tools.extend(change_history::tools());
+    tools.extend(recommendations::tools());
+    tools.extend(sitelink_coverage::tools());
+    tools.extend(sitelink_assets::tools());
+    tools.extend(ad_schedule_read::tools());
+    tools.extend(asset_sufficiency::tools());
+    tools.extend(shopping::tools());
+    tools.extend(product_groups::tools());
+    tools.extend(product_analysis::tools());
+    tools.extend(auction_insights::tools());
+    tools.extend(conversion_lag::tools());
+    tools.extend(conversion_actions::tools());
+    tools.extend(entity_resolver::tools());
+    tools.extend(landing_pages::tools());
+    tools.extend(segment_performance::tools());
+    tools.extend(audiences::tools());
+    tools.extend(forecast::tools());
+    tools.extend(keyword_ideas::tools());
+    tools.extend(placements::tools());
+    tools.extend(gaql_query::tools());
+    tools.extend(api_introspection::tools());
+    tools
+}
