@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # rust-toolchain.toml pins the version and the components.
+      - name: Toolchain
+        run: rustup show
+      - name: Format
+        run: cargo fmt --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      - name: Each crate builds on its own
+        run: |
+          for c in utils cache gauth gads ga4 gsc gtm merchant mcp; do
+            cargo check --lib --bins -p "activemind-$c"
+          done
+      - name: Tests
+        run: cargo test --workspace --all-features
